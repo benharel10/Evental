@@ -109,11 +109,13 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2rem;
+    gap: 2.5rem;
     z-index: 1001;
     transform: translateY(-100%);
     transition: transform 0.3s ease-in-out;
     padding: 2rem;
+    padding-top: calc(var(--header-height) + 2rem);
+    /* Ensure content is below header */
 }
 
 .mobile-menu.open {
@@ -121,8 +123,16 @@
 }
 
 .mobile-menu a {
-    font-size: 1.5rem;
+    font-size: 1.8rem;
     font-weight: 600;
+}
+
+.mobile-menu .btn-primary {
+    width: 80%;
+    text-align: center;
+    padding: 1rem;
+    font-size: 1.2rem;
+    margin-top: 1rem;
 }
 
 @media (max-width: 768px) {
@@ -136,5 +146,10 @@
 
     .mobile-menu {
         display: flex;
+    }
+
+    .logo {
+        font-size: 1.8rem;
+        /* Make logo slightly larger on mobile for better visibility */
     }
 }
