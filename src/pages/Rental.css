@@ -329,7 +329,16 @@ html[dir="rtl"] .cart-overlay.open .cart-drawer {
 }
 
 @media (max-width: 768px) {
+    .rental-header h1 {
+        font-size: 2.5rem;
+    }
+
     .cart-drawer {
         max-width: 100%;
+    }
+
+    .cart-floating-btn {
+        bottom: 20px;
+        left: 20px;
     }
 }

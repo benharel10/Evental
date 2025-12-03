@@ -48,5 +48,19 @@
 @media (max-width: 768px) {
     .about-content {
         grid-template-columns: 1fr;
+        gap: 2rem;
+        padding: 4rem 20px;
+    }
+
+    .about-hero h1 {
+        font-size: 2.5rem;
+    }
+
+    .about-hero p {
+        font-size: 1.2rem;
+    }
+
+    .about-text h2 {
+        font-size: 2rem;
     }
 }
