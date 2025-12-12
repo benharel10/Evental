@@ -1,0 +1,340 @@
+.cookie-consent-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    animation: fadeInOverlay 0.3s ease;
+}
+
+.cookie-consent-banner {
+    position: relative;
+    max-width: 550px;
+    width: 100%;
+    margin: 0;
+    background: white;
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    padding: 32px;
+    max-height: 90vh;
+    overflow-y: auto;
+    animation: scaleInBanner 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes fadeInOverlay {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes scaleInBanner {
+    from {
+        opacity: 0;
+        transform: scale(0.9) translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.cookie-consent-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.cookie-consent-icon {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.cookie-consent-header h3 {
+    margin: 0;
+    font-size: 1.5rem;
+    color: #333;
+    font-weight: 700;
+}
+
+.cookie-close-btn {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    margin-right: auto;
+    padding: 5px;
+    color: #666;
+    transition: color 0.2s;
+}
+
+.cookie-close-btn:hover {
+    color: #333;
+}
+
+.cookie-consent-content {
+    margin-bottom: 25px;
+}
+
+.cookie-consent-content p {
+    margin: 0 0 15px 0;
+    line-height: 1.6;
+    color: #555;
+}
+
+.cookie-consent-legal {
+    font-size: 0.9rem;
+    color: #777;
+    background: #f8f9fa;
+    padding: 12px;
+    border-radius: 8px;
+    border-right: 4px solid #f5576c;
+}
+
+.cookie-consent-content a {
+    color: #f5576c;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.cookie-consent-content a:hover {
+    color: #f093fb;
+}
+
+.cookie-consent-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.cookie-btn {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1rem;
+}
+
+.cookie-btn-primary {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    color: white;
+}
+
+.cookie-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(245, 87, 108, 0.4);
+}
+
+.cookie-btn-secondary {
+    background: #f0f0f0;
+    color: #555;
+}
+
+.cookie-btn-secondary:hover {
+    background: #e0e0e0;
+    transform: translateY(-2px);
+}
+
+.cookie-btn-settings {
+    background: white;
+    color: #f5576c;
+    border: 2px solid #f5576c;
+}
+
+.cookie-btn-settings:hover {
+    background: #f5576c;
+    color: white;
+    transform: translateY(-2px);
+}
+
+/* Cookie Preferences */
+.cookie-preferences {
+    margin: 20px 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.cookie-category {
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.cookie-category:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+    margin-bottom: 0;
+}
+
+.cookie-category-header {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.cookie-category h4 {
+    margin: 0 0 8px 0;
+    color: #333;
+    font-size: 1.1rem;
+}
+
+.cookie-category-desc {
+    margin: 0;
+    font-size: 0.9rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+/* Toggle Switch */
+.cookie-switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 26px;
+    flex-shrink: 0;
+}
+
+.cookie-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.cookie-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: #ccc;
+    transition: 0.3s;
+    border-radius: 26px;
+}
+
+.cookie-slider:before {
+    position: absolute;
+    content: "";
+    height: 20px;
+    width: 20px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: 0.3s;
+    border-radius: 50%;
+}
+
+.cookie-switch input:checked+.cookie-slider {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+}
+
+.cookie-switch input:checked+.cookie-slider:before {
+    transform: translateX(24px);
+}
+
+.cookie-switch input:disabled+.cookie-slider {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.cookie-consent-footer {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #eee;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+.cookie-consent-footer a {
+    color: #f5576c;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.cookie-consent-footer a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    .cookie-consent-banner {
+        margin: 0 10px 10px;
+        padding: 20px;
+        max-width: calc(100% - 20px);
+    }
+
+    .cookie-consent-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .cookie-consent-header h3 {
+        font-size: 1.3rem;
+    }
+
+    .cookie-consent-actions {
+        flex-direction: column;
+    }
+
+    .cookie-btn {
+        width: 100%;
+        min-width: auto;
+    }
+
+    .cookie-category-header {
+        flex-direction: column;
+    }
+}
+
+/* Accessibility Focus States */
+.cookie-btn:focus,
+.cookie-close-btn:focus,
+.cookie-switch input:focus+.cookie-slider {
+    outline: 3px solid #f093fb;
+    outline-offset: 2px;
+}
+
+/* Scrollbar Styling for Preferences */
+.cookie-preferences::-webkit-scrollbar {
+    width: 8px;
+}
+
+.cookie-preferences::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.cookie-preferences::-webkit-scrollbar-thumb {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    border-radius: 10px;
+}
+
+.cookie-preferences::-webkit-scrollbar-thumb:hover {
+    background: #f5576c;
+}

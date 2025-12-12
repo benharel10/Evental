@@ -7,6 +7,9 @@ import About from './pages/About';
 import Portfolio from './pages/Portfolio';
 import Rental from './pages/Rental';
 import Admin from './pages/Admin';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import AccessibilityStatement from './pages/AccessibilityStatement';
+import TermsOfService from './pages/TermsOfService';
 
 function App() {
   return (
@@ -19,6 +22,11 @@ function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="rental" element={<Rental />} />
         <Route path="admin" element={<Admin />} />
+
+        {/* Legal Pages */}
+        <Route path="privacy-policy" element={<PrivacyPolicy />} />
+        <Route path="accessibility-statement" element={<AccessibilityStatement />} />
+        <Route path="terms-of-service" element={<TermsOfService />} />
 
         {/* Categories */}
         <Route path="festivals" element={<CategoryPage type="festivals" />} />

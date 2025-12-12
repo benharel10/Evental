@@ -127,3 +127,39 @@ img {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--color-primary);
 }
+
+/* Accessibility Enhancements */
+:root {
+  --accessibility-font-scale: 1;
+  --accessibility-spacing-scale: 1;
+}
+
+/* Improved Focus Indicators */
+*:focus-visible {
+  outline: 3px solid #667eea;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced Motion Support */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Main content accessibility */
+#main-content {
+  scroll-margin-top: 100px;
+}
+
+/* Ensure proper text scaling */
+body {
+  font-size: calc(16px * var(--accessibility-font-scale));
+}

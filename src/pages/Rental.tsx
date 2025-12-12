@@ -61,14 +61,6 @@ export default function Rental() {
     const totalItems = cart.reduce((acc, curr) => acc + curr.quantity, 0);
     const totalPrice = cart.reduce((acc, curr) => acc + (curr.item.price * curr.quantity), 0);
 
-    const handleCheckout = (e: React.FormEvent) => {
-        e.preventDefault();
-        const summary = cart.map(i => `- ${i.item.name} (x${i.quantity})`).join('\n');
-        alert(`הבקשה נשלחה בהצלחה!\n\nפרטי ההזמנה:\n${summary}\n\nניצור איתך קשר בהקדם.`);
-        setCart([]);
-        setIsCartOpen(false);
-    };
-
     return (
         <div className="rental-page container">
             <div className="rental-header">
@@ -178,13 +170,54 @@ export default function Rental() {
                                         <span>₪{totalPrice}</span>
                                     </div>
 
-                                    <form className="cart-form" onSubmit={handleCheckout}>
+                                    <form className="cart-form" onSubmit={async (e) => {
+                                        e.preventDefault();
+                                        const btn = e.currentTarget.querySelector('button[type="submit"]') as HTMLButtonElement;
+                                        if (btn.disabled) return;
+                                        btn.disabled = true;
+                                        const originalText = btn.innerHTML;
+                                        btn.innerText = 'שולח בקשה...';
+
+                                        const form = e.currentTarget;
+                                        const name = (form.elements.namedItem('name') as HTMLInputElement).value;
+                                        const phone = (form.elements.namedItem('phone') as HTMLInputElement).value;
+                                        const email = (form.elements.namedItem('email') as HTMLInputElement).value;
+                                        const date = (form.elements.namedItem('date') as HTMLInputElement).value;
+                                        const notes = (form.elements.namedItem('notes') as HTMLTextAreaElement).value;
+
+                                        const summary = cart.map(i => `- ${i.item.name} (${i.quantity} יח')`).join('\n');
+
+                                        try {
+                                            const { sendEmail } = await import('../services/emailService');
+                                            await sendEmail({
+                                                to_name: 'Evental Team',
+                                                from_name: name,
+                                                phone,
+                                                email,
+                                                date,
+                                                notes: notes || 'אין הערות',
+                                                order_summary: summary,
+                                                total_price: totalPrice,
+                                                message: `הזמנה חדשה התקבלה מ-${name}\n\nסיכום הזמנה:\n${summary}\n\nסה"כ משוער: ₪${totalPrice}`
+                                            });
+
+                                            alert('הבקשה נשלחה בהצלחה! ניצור איתך קשר בקרוב לאישור וסגירת פרטים.');
+                                            setCart([]);
+                                            setIsCartOpen(false);
+                                        } catch (error) {
+                                            alert('אירעה שגיאה בשליחת ההזמנה. אנא נסה שוב.');
+                                            console.error(error);
+                                        } finally {
+                                            btn.disabled = false;
+                                            btn.innerHTML = originalText;
+                                        }
+                                    }}>
                                         <h3>בדיקת זמינות והזמנה</h3>
-                                        <input type="text" placeholder="שם מלא" required />
-                                        <input type="tel" placeholder="טלפון" required />
-                                        <input type="email" placeholder="אימייל" required />
-                                        <input type="date" placeholder="תאריך אירוע" required />
-                                        <textarea rows={2} placeholder="הערות נוספות (מיקום, שעות...)"></textarea>
+                                        <input type="text" placeholder="שם מלא" name="name" required />
+                                        <input type="tel" placeholder="טלפון" name="phone" required />
+                                        <input type="email" placeholder="אימייל" name="email" required />
+                                        <input type="date" placeholder="תאריך אירוע" name="date" required />
+                                        <textarea rows={2} placeholder="הערות נוספות (מיקום, שעות...)" name="notes"></textarea>
                                         <button type="submit" className="btn-primary">
                                             שלח בקשה לבדיקת זמינות
                                         </button>

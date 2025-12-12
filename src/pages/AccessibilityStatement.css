@@ -1,0 +1,19 @@
+.known-issues {
+    margin: 20px 0;
+}
+
+.info-box {
+    background: #e3f2fd;
+    border-right: 4px solid #2196f3;
+    padding: 15px 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.info-box strong {
+    color: #1976d2;
+    display: block;
+    margin-bottom: 8px;
+}
+
+/* Reuse PrivacyPolicy.css for common legal page styles */
